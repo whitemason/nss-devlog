@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate, postUrl } from '../consts';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { title, summary, date, researchEvents, quiet } = post.data;
+---
+<li>
+  <a class="row" href={postUrl(post)}>
+    <time class="meta" datetime={isoDate(date)}>{formatDate(date)}</time>
+    <strong>{title}</strong>
+    <span class="summary">{summary}</span>
+    <span class="tags">
+      {quiet && <span class="badge">작업 없음</span>}
+      {typeof researchEvents === 'number' && <span class="badge done">연구 기록 {researchEvents}건</span>}
+    </span>
+  </a>
+</li>
+
+<style>
+  li { list-style: none; border-top: 1px solid var(--line-soft); }
+  li:first-child { border-top: 0; }
+  .row {
+    display: grid; gap: 4px; padding: 18px 20px; color: var(--fg);
+    transition: background-color 200ms var(--ease);
+  }
+  .row:hover { text-decoration: none; color: var(--fg); background: var(--bg-alt); }
+  .row:hover strong { text-decoration: underline; }
+  strong { font-size: 19px; font-weight: 650; line-height: 1.35; }
+  .summary { color: var(--fg-2); font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tags:empty { display: none; }
+</style>

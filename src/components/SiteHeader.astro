@@ -1,0 +1,39 @@
+---
+import { url, SITE_TITLE } from '../consts';
+interface Props { current?: 'home' | 'blog' }
+const { current } = Astro.props;
+---
+<header class="bar">
+  <nav class="wrap row" aria-label="사이트">
+    <a class="brand" href={url('')}>
+      <img src={url('favicon.svg')} alt="" width="22" height="22" />
+      <span>{SITE_TITLE}</span>
+    </a>
+    <div class="links">
+      <a href={url('')} aria-current={current === 'home' ? 'page' : undefined}>소개</a>
+      <a href={url('blog/')} aria-current={current === 'blog' ? 'page' : undefined}>개발일지</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bar);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--bar-line);
+  }
+  .row { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 700; font-size: 17px; min-height: 44px; }
+  .brand:hover { color: var(--fg); text-decoration: none; }
+  .brand img { border-radius: 6px; }
+  .links { display: flex; gap: 4px; }
+  .links a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    border-radius: 980px; color: var(--fg-2); font-size: 15px;
+    transition: background-color 200ms var(--ease);
+  }
+  .links a:hover { text-decoration: none; color: var(--fg); background: var(--fill); }
+  .links a[aria-current='page'] { color: var(--fg); font-weight: 600; }
+</style>
